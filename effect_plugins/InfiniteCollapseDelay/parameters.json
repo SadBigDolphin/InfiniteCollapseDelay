@@ -1,0 +1,382 @@
+{
+  "schemaVersion": 1,
+  "plugin": "Infinite Collapse Delay",
+  "version": "0.1.0",
+  "kind": "effect",
+  "parameters": [
+    {
+      "id": "algorithm",
+      "name": "Algorithm",
+      "type": "choice",
+      "default": 2,
+      "description": "Select a delay character.",
+      "choices": [
+        "Crystal",
+        "Velvet",
+        "Dissolve",
+        "Blizzard",
+        "Backwards",
+        "Ruins"
+      ]
+    },
+    {
+      "id": "time",
+      "name": "Time",
+      "type": "float",
+      "default": 562.5,
+      "description": "Free delay for left or both channels.",
+      "min": 10.0,
+      "max": 4000.0,
+      "step": 0.1,
+      "skew": 0.38,
+      "unit": "ms"
+    },
+    {
+      "id": "feedback",
+      "name": "Feedback",
+      "type": "float",
+      "default": 69.0,
+      "description": "Increase the number of repeats.",
+      "min": 0.0,
+      "max": 100.0,
+      "step": 0.1,
+      "skew": 1.0,
+      "unit": "%"
+    },
+    {
+      "id": "collapse",
+      "name": "Collapse",
+      "type": "float",
+      "default": 72.0,
+      "description": "Diffuse successive echoes without moving the first tap.",
+      "min": 0.0,
+      "max": 100.0,
+      "step": 0.1,
+      "skew": 1.0,
+      "unit": "%"
+    },
+    {
+      "id": "drift",
+      "name": "Drift",
+      "type": "float",
+      "default": 24.0,
+      "description": "Increase pitch movement in the feedback loop.",
+      "min": 0.0,
+      "max": 100.0,
+      "step": 0.1,
+      "skew": 1.0,
+      "unit": "%"
+    },
+    {
+      "id": "tone",
+      "name": "Tone",
+      "type": "float",
+      "default": 64.0,
+      "description": "Brighten the wet signal.",
+      "min": 0.0,
+      "max": 100.0,
+      "step": 0.1,
+      "skew": 1.0,
+      "unit": "%"
+    },
+    {
+      "id": "width",
+      "name": "Width",
+      "type": "float",
+      "default": 115.0,
+      "description": "Scale stereo side level on the wet path.",
+      "min": 0.0,
+      "max": 150.0,
+      "step": 0.1,
+      "skew": 1.0,
+      "unit": "%"
+    },
+    {
+      "id": "duck",
+      "name": "Duck",
+      "type": "float",
+      "default": 15.0,
+      "description": "Attenuate echoes while playing.",
+      "min": 0.0,
+      "max": 100.0,
+      "step": 0.1,
+      "skew": 1.0,
+      "unit": "%"
+    },
+    {
+      "id": "mix",
+      "name": "Mix",
+      "type": "float",
+      "default": 39.0,
+      "description": "Fade from dry to fully wet.",
+      "min": 0.0,
+      "max": 100.0,
+      "step": 0.1,
+      "skew": 1.0,
+      "unit": "%"
+    },
+    {
+      "id": "sync",
+      "name": "Sync",
+      "type": "bool",
+      "default": true,
+      "description": "Use tempo divisions instead of milliseconds."
+    },
+    {
+      "id": "division",
+      "name": "Division",
+      "type": "choice",
+      "default": 7,
+      "description": "Tempo division for left or both channels.",
+      "choices": [
+        "1/32",
+        "1/16T",
+        "1/16",
+        "1/8T",
+        "1/16D",
+        "1/8",
+        "1/4T",
+        "1/8D",
+        "1/4",
+        "1/2T",
+        "1/4D",
+        "1/2",
+        "1/2D",
+        "1/1"
+      ]
+    },
+    {
+      "id": "linked",
+      "name": "Link Times",
+      "type": "bool",
+      "default": true,
+      "description": "Use the left time on both channels."
+    },
+    {
+      "id": "rightTime",
+      "name": "Right Time",
+      "type": "float",
+      "default": 375.0,
+      "description": "Free right delay when unlinked.",
+      "min": 10.0,
+      "max": 4000.0,
+      "step": 0.1,
+      "skew": 0.38,
+      "unit": "ms"
+    },
+    {
+      "id": "rightDivision",
+      "name": "Right Division",
+      "type": "choice",
+      "default": 5,
+      "description": "Tempo division on the unlinked right channel.",
+      "choices": [
+        "1/32",
+        "1/16T",
+        "1/16",
+        "1/8T",
+        "1/16D",
+        "1/8",
+        "1/4T",
+        "1/8D",
+        "1/4",
+        "1/2T",
+        "1/4D",
+        "1/2",
+        "1/2D",
+        "1/1"
+      ]
+    },
+    {
+      "id": "cross",
+      "name": "Cross Feedback",
+      "type": "float",
+      "default": 14.0,
+      "description": "Send more repeats across to the opposite side.",
+      "min": 0.0,
+      "max": 100.0,
+      "step": 0.1,
+      "skew": 1.0,
+      "unit": "%"
+    },
+    {
+      "id": "pingPong",
+      "name": "Ping Pong",
+      "type": "bool",
+      "default": false,
+      "description": "Feed the left side first and alternate channels."
+    },
+    {
+      "id": "lowCut",
+      "name": "Low Cut",
+      "type": "float",
+      "default": 145.0,
+      "description": "Remove bass from echoes.",
+      "min": 20.0,
+      "max": 1200.0,
+      "step": 1.0,
+      "skew": 0.48,
+      "unit": "Hz"
+    },
+    {
+      "id": "highCut",
+      "name": "High Cut",
+      "type": "float",
+      "default": 7600.0,
+      "description": "Raise the upper cutoff of the feedback path.",
+      "min": 1000.0,
+      "max": 20000.0,
+      "step": 1.0,
+      "skew": 0.55,
+      "unit": "Hz"
+    },
+    {
+      "id": "size",
+      "name": "Diffusion Size",
+      "type": "float",
+      "default": 63.0,
+      "description": "Lengthen the all-pass delays.",
+      "min": 0.0,
+      "max": 100.0,
+      "step": 0.1,
+      "skew": 1.0,
+      "unit": "%"
+    },
+    {
+      "id": "density",
+      "name": "Density",
+      "type": "float",
+      "default": 68.0,
+      "description": "Increase scattering within each diffusion stage.",
+      "min": 0.0,
+      "max": 100.0,
+      "step": 0.1,
+      "skew": 1.0,
+      "unit": "%"
+    },
+    {
+      "id": "rate",
+      "name": "Wow Rate",
+      "type": "float",
+      "default": 0.31,
+      "description": "Increase slow modulation speed.",
+      "min": 0.04,
+      "max": 2.0,
+      "step": 0.01,
+      "skew": 0.5,
+      "unit": "Hz"
+    },
+    {
+      "id": "flutter",
+      "name": "Flutter",
+      "type": "float",
+      "default": 12.0,
+      "description": "Add fast tape fluctuation to Drift.",
+      "min": 0.0,
+      "max": 100.0,
+      "step": 0.1,
+      "skew": 1.0,
+      "unit": "%"
+    },
+    {
+      "id": "wander",
+      "name": "Wander",
+      "type": "float",
+      "default": 26.0,
+      "description": "Increase independent random pitch motion.",
+      "min": 0.0,
+      "max": 100.0,
+      "step": 0.1,
+      "skew": 1.0,
+      "unit": "%"
+    },
+    {
+      "id": "drive",
+      "name": "Saturation",
+      "type": "float",
+      "default": 18.0,
+      "description": "Increase soft compression inside the loop.",
+      "min": 0.0,
+      "max": 100.0,
+      "step": 0.1,
+      "skew": 1.0,
+      "unit": "%"
+    },
+    {
+      "id": "attack",
+      "name": "Duck Attack",
+      "type": "float",
+      "default": 6.0,
+      "description": "Slow down ducking onset.",
+      "min": 0.5,
+      "max": 100.0,
+      "step": 0.1,
+      "skew": 0.4,
+      "unit": "ms"
+    },
+    {
+      "id": "release",
+      "name": "Duck Release",
+      "type": "float",
+      "default": 210.0,
+      "description": "Lengthen ducking recovery.",
+      "min": 30.0,
+      "max": 2000.0,
+      "step": 1.0,
+      "skew": 0.5,
+      "unit": "ms"
+    },
+    {
+      "id": "input",
+      "name": "Input",
+      "type": "float",
+      "default": 0.0,
+      "description": "Adjust pre-delay input gain.",
+      "min": -24.0,
+      "max": 12.0,
+      "step": 0.1,
+      "skew": 1.0,
+      "unit": "dB"
+    },
+    {
+      "id": "output",
+      "name": "Output",
+      "type": "float",
+      "default": 0.0,
+      "description": "Adjust final level.",
+      "min": -24.0,
+      "max": 12.0,
+      "step": 0.1,
+      "skew": 1.0,
+      "unit": "dB"
+    },
+    {
+      "id": "lockMix",
+      "name": "Mix Lock",
+      "type": "bool",
+      "default": false,
+      "description": "Keep the mix when selecting a preset."
+    },
+    {
+      "id": "hold",
+      "name": "Hold",
+      "type": "bool",
+      "default": false,
+      "description": "Recirculate the current buffer without new input."
+    },
+    {
+      "id": "swell",
+      "name": "Swell",
+      "type": "bool",
+      "default": false,
+      "description": "Temporarily raise diffusion, drift and feedback."
+    },
+    {
+      "id": "bypass",
+      "name": "Bypass",
+      "type": "bool",
+      "default": false,
+      "description": "Pass the original input."
+    }
+  ]
+}
